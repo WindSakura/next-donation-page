@@ -2,67 +2,93 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * ColorOS 17 (COUI) 设计参数。色值与尺寸取自 suqi8/coui 的 theme/Colors.kt、
+ * COUIRoundCorner.kt 和 ItosEO/COUI-Kit 的 CouiColor.kt；带透明度的系统色
+ * 已按所在底色换算成不透明色，便于在背景图上保持对比度。
+ * *-strong 是同色相的加深（浅色）或提亮（深色）版本，只用于小号文字。
+ */
 @layer base {
   :root {
-    --background: 220 25% 98%;
-    --foreground: 222 47% 11%;
+    --background: 210 7% 95%; /* backgroundWithCard #F0F1F2 */
+    --foreground: 0 0% 10%; /* labelPrimary */
 
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 0 0% 10%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover-foreground: 0 0% 10%;
 
-    --primary: 250 84% 54%;
+    --primary: 210 100% 50%; /* #0080FF */
     --primary-foreground: 0 0% 100%;
+    --primary-strong: 210 100% 40%;
 
-    --secondary: 220 18% 94%;
-    --secondary-foreground: 222 47% 12%;
+    --secondary: 0 0% 92%; /* fillSolid #EBEBEB */
+    --secondary-foreground: 0 0% 10%;
 
-    --muted: 220 16% 94%;
-    --muted-foreground: 215 16% 40%;
+    --muted: 0 0% 95%;
+    --muted-foreground: 0 0% 40%; /* labelSecondary，略加深 */
 
-    --accent: 248 85% 96%;
-    --accent-foreground: 248 85% 40%;
+    --accent: 210 100% 93%; /* containerThemeHalftone 叠在白底上 */
+    --accent-foreground: 210 100% 38%;
 
-    --destructive: 0 84% 55%;
+    --destructive: 4 82% 55%; /* #EB3B2F */
     --destructive-foreground: 0 0% 100%;
+    --destructive-strong: 4 68% 44%;
 
-    --border: 220 16% 86%;
-    --input: 220 16% 84%;
-    --ring: 250 84% 54%;
+    --success: 126 100% 37%; /* #00BD13 */
+    --success-strong: 126 100% 26%;
 
-    --radius: 0.875rem;
+    --warning: 28 100% 50%; /* #FF7700 */
+    --warning-strong: 28 100% 34%;
+
+    --border: 0 0% 88%; /* divider */
+    --input: 0 0% 88%;
+    --ring: 210 100% 50%;
+
+    --segment-thumb: 0 0% 100%;
+
+    --radius: 1rem; /* COUIRoundCorner.L */
   }
 
   .dark {
-    --background: 224 45% 4.5%;
-    --foreground: 210 40% 98%;
+    --background: 0 0% 0%;
+    --foreground: 0 0% 90%;
 
-    --card: 224 40% 8%;
-    --card-foreground: 210 40% 98%;
+    --card: 0 0% 12%; /* surface #1E1E1E */
+    --card-foreground: 0 0% 90%;
 
-    --popover: 224 40% 8%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 0 0% 15%;
+    --popover-foreground: 0 0% 90%;
 
-    --primary: 250 92% 66%;
+    --primary: 210 100% 55%; /* #1A8CFF */
     --primary-foreground: 0 0% 100%;
+    --primary-strong: 211 100% 70%;
 
-    --secondary: 223 30% 15%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 0 0% 21%; /* secondaryButton #353535 */
+    --secondary-foreground: 0 0% 90%;
 
-    --muted: 223 30% 14%;
-    --muted-foreground: 218 18% 70%;
+    --muted: 0 0% 17%;
+    --muted-foreground: 0 0% 64%;
 
-    --accent: 250 40% 18%;
-    --accent-foreground: 250 90% 92%;
+    --accent: 210 55% 22%;
+    --accent-foreground: 211 100% 78%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 4 81% 58%; /* #EB493D */
     --destructive-foreground: 0 0% 100%;
+    --destructive-strong: 4 100% 69%; /* error #FF6C61 */
 
-    --border: 223 30% 20%;
-    --input: 223 30% 20%;
-    --ring: 250 92% 66%;
+    --success: 126 66% 42%; /* #24B232 */
+    --success-strong: 126 62% 58%;
+
+    --warning: 28 87% 54%; /* #F08222 */
+    --warning-strong: 28 100% 66%;
+
+    --border: 0 0% 24%;
+    --input: 0 0% 24%;
+    --ring: 210 100% 55%;
+
+    --segment-thumb: 0 0% 38%;
   }
 }
 
@@ -72,9 +98,22 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: "OPPO Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      "PingFang SC", "HarmonyOS Sans SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   }
   button, input, select {
     touch-action: manipulation;
+  }
+}
+
+/*
+ * COUI 的平滑圆角是指数 2.5 的超椭圆（CouiCornerWeight / Smooth.Weight）。
+ * CSS 的 superellipse(K) 对应指数 2^K，所以 K = log2(2.5) ≈ 1.32。
+ * 不支持 corner-shape 的浏览器保持普通圆角。
+ */
+@supports (corner-shape: superellipse(1.32)) {
+  .coui-smooth {
+    corner-shape: superellipse(1.32);
   }
 }
 
@@ -89,69 +128,12 @@ input[type="number"] {
   -moz-appearance: textfield;
 }
 
-/* Ambient micro-interactions & animations */
-@keyframes spotlight {
-  0% {
-    transform: translate(-20%, -20%) scale(0.85);
-  }
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-}
-
-@keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes ambient-glow {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.02);
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-
-.animate-spotlight {
-  animation: spotlight 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-spin-slow {
-  animation: spin-slow 24s linear infinite;
-}
-
-.animate-ambient-glow {
-  animation: ambient-glow 6s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .animate-spotlight,
-  .animate-spin-slow,
-  .animate-ambient-glow,
   .animate-pulse,
   .animate-in,
   .animate-spin {
     animation: none !important;
     transform: none !important;
-  }
-  .glowing-border-layer {
-    animation: none !important;
-    transform: none !important;
-    opacity: 0.7 !important;
   }
   *,
   *::before,

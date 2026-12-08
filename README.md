@@ -71,9 +71,9 @@ npm run build
 
 ## 界面与主题
 
-页面保留原有动漫背景和战队文案，视觉与交互参考 Beautiful UI、beUI、Rare UI、Transitions.dev 和 shadcn/ui。桌面使用横向布局，小屏使用单列；动效遵循 `prefers-reduced-motion`。
+页面保留原有动漫背景和战队文案，视觉采用 ColorOS 17（COUI）风格：主题蓝、浅灰 / 纯黑底色、无描边的填充输入框、胶囊按钮与 Chip、分段式主题切换，以及按压缩放反馈。色值和圆角取自 [suqi8/coui](https://github.com/suqi8/coui) 与 [ItosEO/COUI-Kit](https://github.com/ItosEO/COUI-Kit) 的设计参数，集中在 `src/app/globals.css`；这两个库是 Kotlin Compose 组件库，本项目只参考参数，组件仍是 React + Tailwind + Radix。COUI 的平滑圆角通过 CSS `corner-shape` 渐进增强，不支持的浏览器显示普通圆角。桌面使用横向布局，小屏使用单列；动效遵循 `prefers-reduced-motion`。
 
-右上角支持跟随系统、浅色、深色三种主题。Stripe 字段通过官方 Appearance API 在浅色时使用 `stripe`、深色时使用 `night`；颜色配置位于 `src/lib/stripe-appearance.ts`。`next-themes` 的 `resolvedTheme` 同步系统偏好和手动选择，React Stripe Provider 通过 `changeAppearance` 更新字段外观，切换主题不会重新创建 Session 或重挂载输入框。仅主动点击加载失败后的重试按钮才会重载组件，仍使用同一个 Session。
+右上角支持跟随系统、浅色、深色三种主题。Stripe 字段通过官方 Appearance API 在浅色时使用 `stripe`、深色时使用 `night`；颜色配置位于 `src/lib/stripe-appearance.ts`，需要与 `globals.css` 的色值手动保持一致。`next-themes` 的 `resolvedTheme` 同步系统偏好和手动选择，React Stripe Provider 通过 `changeAppearance` 更新字段外观，切换主题不会重新创建 Session 或重挂载输入框。仅主动点击加载失败后的重试按钮才会重载组件，仍使用同一个 Session。
 
 快捷支付组件将可用的 Link 排在前面，并展开所有可用按钮，不收进溢出菜单。排序和布局不能强制启用 Stripe 判定不可用的钱包；组件保持挂载，按 Stripe 的可用状态事件更新分隔提示，即使没有快捷支付也能使用普通支付表单。
 
