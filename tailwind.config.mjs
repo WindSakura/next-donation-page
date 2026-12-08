@@ -27,7 +27,17 @@ const config = {
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
+          strong: "hsl(var(--primary-strong))",
         },
+        success: {
+          DEFAULT: "hsl(var(--success))",
+          strong: "hsl(var(--success-strong))",
+        },
+        warning: {
+          DEFAULT: "hsl(var(--warning))",
+          strong: "hsl(var(--warning-strong))",
+        },
+        "segment-thumb": "hsl(var(--segment-thumb))",
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
           foreground: "hsl(var(--secondary-foreground))",
@@ -35,6 +45,7 @@ const config = {
         destructive: {
           DEFAULT: "hsl(var(--destructive))",
           foreground: "hsl(var(--destructive-foreground))",
+          strong: "hsl(var(--destructive-strong))",
         },
         muted: {
           DEFAULT: "hsl(var(--muted))",
@@ -57,6 +68,10 @@ const config = {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+      },
+      transitionTimingFunction: {
+        // 按压回弹用的缓出曲线，近似 COUI 的弹簧回位。
+        coui: "cubic-bezier(0.3, 0, 0.1, 1)",
       },
       keyframes: {
         "accordion-down": {

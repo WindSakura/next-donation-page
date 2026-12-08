@@ -9,8 +9,6 @@ import {
   CardFooter,
   CardTitle,
 } from '@/components/ui/card'
-import { Spotlight } from '@/components/ui/spotlight'
-import { BackgroundGrid } from '@/components/ui/background-beams'
 import {
   type CheckoutSessionData,
   type PaymentStatusCategory,
@@ -244,16 +242,14 @@ export default function SuccessPage() {
 
   return (
     <div className="relative min-h-screen w-full flex items-center justify-center p-4 sm:p-6 md:p-8 pt-20 sm:pt-24 md:pt-24 pb-8 sm:pb-12 bg-cover bg-center bg-no-repeat bg-[url('/ero.jpg')] overflow-x-hidden">
-      {/* 渐变遮罩与微环境光 */}
-      <div className="absolute inset-0 bg-white/80 dark:bg-slate-950/80 backdrop-blur-[4px] transition-colors duration-300" aria-hidden="true" />
-      <Spotlight className="-top-36 left-0 sm:left-12" fill="#6366f1" />
-      <BackgroundGrid />
+      {/* 遮罩：让背景图退到 COUI 的浅灰 / 纯黑底色之后 */}
+      <div className="absolute inset-0 bg-background/80 dark:bg-black/75 backdrop-blur-[6px]" aria-hidden="true" />
 
-      <Card className="relative z-10 w-full max-w-lg bg-card/95 backdrop-blur-2xl shadow-2xl border border-border/80 dark:border-white/10 rounded-2xl overflow-hidden p-6 sm:p-8 text-center transition-all duration-300">
+      <Card className="relative z-10 w-full max-w-lg overflow-hidden p-6 sm:p-8 text-center">
         {category === 'loading' && (
           <div className="py-8 space-y-4">
             <Loader2 className="w-12 h-12 text-primary animate-spin motion-reduce:animate-none mx-auto" />
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">正在核对支付结果...</h1>
+            <h1 className="text-xl sm:text-2xl font-semibold text-foreground">正在核对支付结果...</h1>
             <p className="text-xs sm:text-sm text-muted-foreground max-w-sm mx-auto leading-relaxed">
               请稍候，系统正在向支付服务核验交易状态。
             </p>
@@ -263,10 +259,10 @@ export default function SuccessPage() {
         {category === 'paid' && (
           <div className="space-y-6">
             <div className="space-y-3">
-              <div className="inline-flex p-3 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 mx-auto">
+              <div className="inline-flex p-3 rounded-full bg-success/10 text-success-strong mx-auto">
                 <CheckCircle2 className="w-12 h-12" />
               </div>
-              <CardTitle as="h1" className="text-xl sm:text-2xl font-bold tracking-tight text-emerald-600 dark:text-emerald-400">
+              <CardTitle as="h1" className="text-xl sm:text-2xl font-semibold text-success-strong">
                 十分感谢您对我们战队DLsite的支持
               </CardTitle>
               <CardDescription className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-sm mx-auto">
@@ -275,16 +271,16 @@ export default function SuccessPage() {
             </div>
 
             {/* 详情卡片 */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-muted/40 border border-border/70 dark:border-white/10 text-left text-sm space-y-2.5">
+            <div className="p-4 sm:p-5 coui-smooth rounded-2xl bg-foreground/[0.05] text-left text-sm space-y-2.5">
               <div className="flex justify-between items-center py-1 border-b border-border/50">
                 <span className="text-xs sm:text-sm text-muted-foreground font-medium">赞助金额</span>
-                <span className="font-extrabold text-base sm:text-lg text-foreground">
+                <span className="font-semibold text-base sm:text-lg text-foreground">
                   {formatAmount(data?.amountTotal ?? null, data?.currency ?? null)}
                 </span>
               </div>
               <div className="flex justify-between items-center py-1 border-b border-border/50">
                 <span className="text-xs sm:text-sm text-muted-foreground font-medium">支付状态</span>
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-success/10 text-success-strong">
                   付款已确认
                 </span>
               </div>
@@ -298,12 +294,12 @@ export default function SuccessPage() {
                     <button
                       type="button"
                       onClick={handleCopySessionId}
-                      className="p-1.5 rounded-lg hover:bg-accent text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1"
+                      className="p-1.5 rounded-full hover:bg-foreground/[0.08] text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1"
                       title="复制完整会话编号"
                       aria-label={copiedType === 'session' ? '已复制会话编号' : '复制完整会话编号'}
                     >
                       {copiedType === 'session' ? (
-                        <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                        <Check className="w-3.5 h-3.5 text-success-strong" />
                       ) : (
                         <Copy className="w-3.5 h-3.5" />
                       )}
@@ -317,13 +313,13 @@ export default function SuccessPage() {
             </div>
 
             {copyFailed && (
-              <p className="text-xs text-rose-700 dark:text-rose-300" role="alert">
+              <p className="text-xs text-destructive-strong" role="alert">
                 复制失败，请检查剪贴板权限后重试。
               </p>
             )}
 
             <CardFooter className="p-0 pt-2 flex flex-col sm:flex-row gap-3 justify-center">
-              <Button asChild className="w-full sm:w-auto h-12 px-8 font-semibold shadow-lg">
+              <Button asChild className="w-full sm:w-auto h-12 px-8">
                 <Link href="/">返回首页 / 再赞助一笔</Link>
               </Button>
             </CardFooter>
@@ -333,10 +329,10 @@ export default function SuccessPage() {
         {category === 'processing' && (
           <div className="space-y-6">
             <div className="space-y-3">
-              <div className="inline-flex p-3 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 mx-auto">
+              <div className="inline-flex p-3 rounded-full bg-warning/10 text-warning-strong mx-auto">
                 <Clock className="w-12 h-12 animate-pulse motion-reduce:animate-none" />
               </div>
-              <CardTitle as="h1" className="text-xl sm:text-2xl font-bold tracking-tight text-amber-600 dark:text-amber-400">
+              <CardTitle as="h1" className="text-xl sm:text-2xl font-semibold text-warning-strong">
                 支付正在处理中
               </CardTitle>
               <CardDescription className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-sm mx-auto">
@@ -347,25 +343,25 @@ export default function SuccessPage() {
             <div
               role="status"
               aria-live="polite"
-              className="p-3.5 rounded-xl border border-amber-500/30 bg-amber-500/10 text-xs sm:text-sm text-amber-900 dark:text-amber-200 leading-relaxed text-left flex items-start gap-2.5"
+              className="coui-smooth p-3.5 rounded-2xl bg-warning/10 text-xs sm:text-sm text-warning-strong leading-relaxed text-left flex items-start gap-2.5"
             >
-              <Clock className="w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
+              <Clock className="w-4 h-4 shrink-0 mt-0.5 text-warning-strong" />
               <div>
                 系统已接收到结账完成信号，等待支付渠道回传最终结果。若已扣款请耐心等待，避免重复支付。
               </div>
             </div>
 
             {data?.amountTotal && (
-              <div className="p-4 sm:p-5 rounded-2xl bg-muted/40 border border-border/70 dark:border-white/10 text-left text-sm space-y-2">
+              <div className="p-4 sm:p-5 coui-smooth rounded-2xl bg-foreground/[0.05] text-left text-sm space-y-2">
                 <div className="flex justify-between items-center">
                   <span className="text-xs sm:text-sm text-muted-foreground font-medium">付款金额</span>
-                  <span className="font-bold text-base text-foreground">
+                  <span className="font-semibold text-base text-foreground">
                     {formatAmount(data.amountTotal, data.currency)}
                   </span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-xs sm:text-sm text-muted-foreground font-medium">处理进度</span>
-                  <span className="text-xs text-amber-700 dark:text-amber-400 font-semibold">
+                  <span className="text-xs text-warning-strong font-semibold">
                     等待渠道确认
                   </span>
                 </div>
@@ -376,12 +372,12 @@ export default function SuccessPage() {
               <Button
                 onClick={handleManualRetry}
                 disabled={isRefreshing}
-                className="w-full sm:w-auto h-12 px-6 font-semibold shadow-lg flex items-center justify-center gap-2"
+                className="w-full sm:w-auto h-12 px-6 flex items-center justify-center gap-2"
               >
                 <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin motion-reduce:animate-none' : ''}`} />
                 {isRefreshing ? '正在核对...' : '刷新查询状态'}
               </Button>
-              <Button asChild variant="outline" className="w-full sm:w-auto h-12 px-6 border-border/80 dark:border-white/10">
+              <Button asChild variant="outline" className="w-full sm:w-auto h-12 px-6">
                 <Link href="/">返回首页</Link>
               </Button>
             </CardFooter>
@@ -391,10 +387,10 @@ export default function SuccessPage() {
         {category === 'incomplete' && (
           <div className="space-y-6">
             <div className="space-y-3">
-              <div className="inline-flex p-3 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 mx-auto">
+              <div className="inline-flex p-3 rounded-full bg-warning/10 text-warning-strong mx-auto">
                 <AlertCircle className="w-12 h-12" />
               </div>
-              <CardTitle as="h1" className="text-xl sm:text-2xl font-bold tracking-tight text-amber-600 dark:text-amber-400">
+              <CardTitle as="h1" className="text-xl sm:text-2xl font-semibold text-warning-strong">
                 支付尚未完成
               </CardTitle>
               <CardDescription className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-sm mx-auto">
@@ -407,13 +403,13 @@ export default function SuccessPage() {
                 <Button
                   onClick={handleManualRetry}
                   disabled={isRefreshing}
-                  className="w-full sm:w-auto h-12 px-6 font-semibold shadow-lg flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto h-12 px-6 flex items-center justify-center gap-2"
                 >
                   <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin motion-reduce:animate-none' : ''}`} />
                   {isRefreshing ? '正在重试...' : '重试查询状态'}
                 </Button>
               )}
-              <Button asChild variant="outline" className="w-full sm:w-auto h-12 px-6 flex items-center gap-1.5 border-border/80 dark:border-white/10">
+              <Button asChild variant="outline" className="w-full sm:w-auto h-12 px-6 flex items-center gap-1.5">
                 <Link href="/">
                   <ArrowLeft className="w-4 h-4" />
                   返回赞助首页
@@ -426,10 +422,10 @@ export default function SuccessPage() {
         {category === 'expired' && (
           <div className="space-y-6">
             <div className="space-y-3">
-              <div className="inline-flex p-3 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 mx-auto">
+              <div className="inline-flex p-3 rounded-full bg-destructive/10 text-destructive-strong mx-auto">
                 <AlertCircle className="w-12 h-12" />
               </div>
-              <CardTitle as="h1" className="text-xl sm:text-2xl font-bold tracking-tight text-rose-600 dark:text-rose-400">
+              <CardTitle as="h1" className="text-xl sm:text-2xl font-semibold text-destructive-strong">
                 支付会话已过期
               </CardTitle>
               <CardDescription className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-sm mx-auto">
@@ -442,13 +438,13 @@ export default function SuccessPage() {
                 <Button
                   onClick={handleManualRetry}
                   disabled={isRefreshing}
-                  className="w-full sm:w-auto h-12 px-6 font-semibold shadow-lg flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto h-12 px-6 flex items-center justify-center gap-2"
                 >
                   <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin motion-reduce:animate-none' : ''}`} />
                   {isRefreshing ? '正在重试...' : '重试查询状态'}
                 </Button>
               )}
-              <Button asChild variant="outline" className="w-full sm:w-auto h-12 px-6 flex items-center gap-1.5 border-border/80 dark:border-white/10">
+              <Button asChild variant="outline" className="w-full sm:w-auto h-12 px-6 flex items-center gap-1.5">
                 <Link href="/">
                   <ArrowLeft className="w-4 h-4" />
                   返回重新发起
@@ -461,10 +457,10 @@ export default function SuccessPage() {
         {category === 'no_payment_required' && (
           <div className="space-y-6">
             <div className="space-y-3">
-              <div className="inline-flex p-3 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-600 dark:text-sky-400 mx-auto">
+              <div className="inline-flex p-3 rounded-full bg-primary/10 text-primary-strong mx-auto">
                 <Info className="w-12 h-12" />
               </div>
-              <CardTitle as="h1" className="text-xl sm:text-2xl font-bold tracking-tight text-sky-600 dark:text-sky-400">
+              <CardTitle as="h1" className="text-xl sm:text-2xl font-semibold text-primary-strong">
                 此记录无需付款
               </CardTitle>
               <CardDescription className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-sm mx-auto">
@@ -473,7 +469,7 @@ export default function SuccessPage() {
             </div>
 
             <CardFooter className="p-0 pt-2 flex flex-col sm:flex-row gap-3 justify-center">
-              <Button asChild className="w-full sm:w-auto h-12 px-8 font-semibold shadow-lg">
+              <Button asChild className="w-full sm:w-auto h-12 px-8">
                 <Link href="/">返回赞助首页</Link>
               </Button>
             </CardFooter>
@@ -483,10 +479,10 @@ export default function SuccessPage() {
         {category === 'error' && (
           <div className="space-y-6">
             <div className="space-y-3">
-              <div className="inline-flex p-3 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 mx-auto">
+              <div className="inline-flex p-3 rounded-full bg-destructive/10 text-destructive-strong mx-auto">
                 <AlertCircle className="w-12 h-12" />
               </div>
-              <CardTitle as="h1" className="text-xl sm:text-2xl font-bold tracking-tight text-rose-600 dark:text-rose-400">
+              <CardTitle as="h1" className="text-xl sm:text-2xl font-semibold text-destructive-strong">
                 支付状态核验失败
               </CardTitle>
               <CardDescription className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-sm mx-auto">
@@ -498,9 +494,9 @@ export default function SuccessPage() {
               <div
                 role="alert"
                 aria-live="polite"
-                className="p-3.5 rounded-xl border border-destructive/30 bg-destructive/10 text-xs sm:text-sm text-rose-700 dark:text-rose-300 leading-relaxed text-left flex items-start gap-2.5"
+                className="coui-smooth p-3.5 rounded-2xl bg-destructive/10 text-xs sm:text-sm text-destructive-strong leading-relaxed text-left flex items-start gap-2.5"
               >
-                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600 dark:text-rose-400" />
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-destructive-strong" />
                 <div className="flex-1">{errorMessage}</div>
               </div>
             )}
@@ -511,7 +507,7 @@ export default function SuccessPage() {
                   <Button
                     onClick={handleManualRetry}
                     disabled={isRefreshing}
-                    className="w-full sm:w-auto h-12 px-6 font-semibold shadow-lg flex items-center justify-center gap-2"
+                    className="w-full sm:w-auto h-12 px-6 flex items-center justify-center gap-2"
                   >
                     <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin motion-reduce:animate-none' : ''}`} />
                     {isRefreshing ? '正在重试...' : '重试查询状态'}
@@ -520,11 +516,11 @@ export default function SuccessPage() {
                     type="button"
                     variant="outline"
                     onClick={handleCopyDiagnostics}
-                    className="w-full sm:w-auto h-12 px-4 text-xs flex items-center gap-1.5 border-border/80 dark:border-white/10"
+                    className="w-full sm:w-auto h-12 px-4 text-xs flex items-center gap-1.5"
                     aria-label={copiedType === 'diagnostics' ? '已复制排查信息' : '复制排查信息'}
                   >
                     {copiedType === 'diagnostics' ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                      <Check className="w-3.5 h-3.5 text-success-strong" />
                     ) : (
                       <Copy className="w-3.5 h-3.5" />
                     )}
@@ -535,7 +531,7 @@ export default function SuccessPage() {
                   </span>
                 </>
               )}
-              <Button asChild variant="outline" className="w-full sm:w-auto h-12 px-6 flex items-center gap-1.5 border-border/80 dark:border-white/10">
+              <Button asChild variant="outline" className="w-full sm:w-auto h-12 px-6 flex items-center gap-1.5">
                 <Link href="/">
                   <ArrowLeft className="w-4 h-4" />
                   返回赞助首页

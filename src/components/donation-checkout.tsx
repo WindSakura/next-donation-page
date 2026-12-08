@@ -114,9 +114,9 @@ function CheckoutFields({
 
   if (state.type === 'error' || loadError) {
     return (
-      <div className="space-y-4 rounded-2xl border border-destructive/25 bg-destructive/10 p-5">
+      <div className="coui-smooth space-y-4 rounded-2xl bg-destructive/10 p-5">
         <p role="alert" className="flex items-start gap-2.5 text-sm text-foreground leading-relaxed">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" aria-hidden="true" />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive-strong" aria-hidden="true" />
           <span>支付表单未能加载，请检查网络或浏览器拦截设置后重试。</span>
         </p>
         <Button type="button" variant="outline" size="sm" onClick={onRetry} className="gap-2">
@@ -130,7 +130,7 @@ function CheckoutFields({
   return (
     <div className="space-y-5">
       {!ready && (
-        <div role="status" className="flex items-center gap-2.5 p-3.5 rounded-xl border border-border/60 bg-muted/30 text-xs sm:text-sm text-muted-foreground animate-pulse">
+        <div role="status" className="coui-smooth flex items-center gap-2.5 p-3.5 rounded-2xl bg-foreground/[0.05] text-xs sm:text-sm text-muted-foreground animate-pulse">
           <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none text-primary shrink-0" aria-hidden="true" />
           <span>正在准备安全支付表单…</span>
         </div>
@@ -176,21 +176,22 @@ function CheckoutFields({
           onLoadError={() => setLoadError(true)}
         />
         {error && (
-          <div role="alert" className="p-3 rounded-xl border border-destructive/30 bg-destructive/10 text-xs sm:text-sm text-rose-700 dark:text-rose-300 flex items-start gap-2.5">
-            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600 dark:text-rose-400" />
+          <div role="alert" className="coui-smooth p-3.5 rounded-2xl bg-destructive/10 text-xs sm:text-sm text-destructive-strong flex items-start gap-2.5">
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-destructive-strong" />
             <span className="leading-relaxed">{error}</span>
           </div>
         )}
         {sessionExpired && (
-          <div role="alert" className="p-3 rounded-xl border border-destructive/30 bg-destructive/10 text-xs sm:text-sm text-rose-700 dark:text-rose-300 flex items-start gap-2.5">
-            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600 dark:text-rose-400" />
+          <div role="alert" className="coui-smooth p-3.5 rounded-2xl bg-destructive/10 text-xs sm:text-sm text-destructive-strong flex items-start gap-2.5">
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-destructive-strong" />
             <span className="leading-relaxed">这笔支付会话已过期，请返回修改金额后重新发起赞助。</span>
           </div>
         )}
         <Button
           type="submit"
           disabled={!ready || isSubmitting || sessionExpired || sessionComplete}
-          className="h-12 w-full gap-2 text-sm sm:text-base font-semibold shadow-lg"
+          size="lg"
+          className="w-full gap-2"
         >
           {isSubmitting ? (
             <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none shrink-0" aria-hidden="true" />

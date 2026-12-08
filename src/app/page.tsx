@@ -21,9 +21,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
-import { Spotlight } from '@/components/ui/spotlight'
-import { BackgroundGrid } from '@/components/ui/background-beams'
-import { GlowingCard } from '@/components/ui/glowing-card'
 import {
   DONATION_CURRENCIES,
   DEFAULT_CURRENCY,
@@ -308,23 +305,21 @@ export default function DonationPage() {
 
   return (
     <div className="relative min-h-screen w-full flex items-center justify-center p-4 sm:p-6 md:p-8 pt-20 sm:pt-24 md:pt-24 pb-8 sm:pb-12 bg-cover bg-center bg-no-repeat bg-[url('/ero.jpg')] overflow-x-hidden">
-      {/* 渐变遮罩与微环境光：确保文字高对比与二次元背景自然交融 */}
-      <div className="absolute inset-0 bg-white/80 dark:bg-slate-950/80 backdrop-blur-[4px] transition-colors duration-300" aria-hidden="true" />
-      <Spotlight className="-top-36 left-0 sm:left-12" fill="#6366f1" />
-      <BackgroundGrid />
+      {/* 遮罩：让背景图退到 COUI 的浅灰 / 纯黑底色之后，保证文字对比度 */}
+      <div className="absolute inset-0 bg-background/80 dark:bg-black/75 backdrop-blur-[6px]" aria-hidden="true" />
 
       {clientSecret ? (
         /* 结账态：桌面横版宽双栏 / 手机单列紧凑条 */
-        <Card className="relative z-10 w-full max-w-lg lg:max-w-6xl xl:max-w-[1180px] bg-card/95 backdrop-blur-2xl shadow-2xl border border-border/80 dark:border-white/10 rounded-2xl transition-all duration-300">
+        <Card className="relative z-10 w-full max-w-lg lg:max-w-6xl xl:max-w-[1180px]">
           <div className="flex flex-col lg:flex-row lg:items-start lg:gap-8 p-3.5 sm:p-6 lg:p-8">
             {/* 移动端可访问标题 */}
             <h1 className="sr-only lg:hidden">完成赞助支付</h1>
 
             {/* 移动端紧凑顶栏：直接展示金额与返回修改 */}
-            <div className="lg:hidden flex items-center justify-between p-3.5 rounded-xl border border-border/70 dark:border-white/10 bg-muted/40 mb-3.5">
+            <div className="lg:hidden flex items-center justify-between coui-smooth p-3.5 rounded-2xl bg-foreground/[0.05] mb-3.5">
               <div>
                 <div className="text-[11px] font-medium text-muted-foreground">赞助金额</div>
-                <div className="text-base font-bold text-foreground">
+                <div className="text-base font-semibold text-foreground">
                   {currencyConfig.symbol}{displayAmount}{' '}
                   <span className="text-xs font-mono text-muted-foreground">{currencyConfig.code}</span>
                 </div>
@@ -334,7 +329,7 @@ export default function DonationPage() {
                 variant="outline"
                 size="sm"
                 onClick={handleReturnToEdit}
-                className="h-8 px-2.5 text-xs flex items-center gap-1.5"
+                className="gap-1.5"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 修改金额
@@ -344,7 +339,7 @@ export default function DonationPage() {
             {/* 桌面左列（宽 320-340px，Sticky 顶部居左） */}
             <div className="hidden lg:block w-[320px] xl:w-[340px] shrink-0 space-y-4 lg:sticky lg:top-8">
               <div className="space-y-1.5 text-left">
-                <CardTitle as="h1" className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+                <CardTitle as="h1" className="text-xl sm:text-2xl font-semibold text-foreground">
                   完成赞助支付
                 </CardTitle>
                 <CardDescription className="text-xs sm:text-sm leading-relaxed text-muted-foreground">
@@ -353,7 +348,7 @@ export default function DonationPage() {
               </div>
 
               {/* 赞助摘要 */}
-              <div className="rounded-2xl border border-border/80 dark:border-white/10 bg-muted/30 p-4 space-y-3 text-left">
+              <div className="coui-smooth rounded-2xl bg-foreground/[0.05] p-4 space-y-3 text-left">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-medium text-muted-foreground">赞助战队</span>
                   <span className="text-xs font-semibold text-foreground">支持 DLsite 战队</span>
@@ -362,7 +357,7 @@ export default function DonationPage() {
                 <div className="flex items-baseline justify-between">
                   <span className="text-xs font-medium text-muted-foreground">赞助金额</span>
                   <div className="text-right">
-                    <span className="text-2xl font-extrabold text-foreground tracking-tight">
+                    <span className="text-2xl font-semibold text-foreground">
                       {currencyConfig.symbol}{displayAmount}
                     </span>
                     <span className="ml-1.5 text-xs text-muted-foreground font-mono">
@@ -376,8 +371,8 @@ export default function DonationPage() {
               </div>
 
               {/* 安全提示 */}
-              <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-muted/40 border border-border/60 dark:border-white/5 text-xs text-muted-foreground">
-                <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <div className="flex items-center gap-2.5 coui-smooth px-3.5 py-3 rounded-2xl bg-foreground/[0.05] text-xs text-muted-foreground">
+                <ShieldCheck className="w-4 h-4 text-success-strong shrink-0" />
                 <span>支付信息由 Stripe 安全处理，本站不存储卡号</span>
               </div>
 
@@ -387,7 +382,7 @@ export default function DonationPage() {
                 variant="outline"
                 size="sm"
                 onClick={handleReturnToEdit}
-                className="w-full h-10 text-xs sm:text-sm flex items-center justify-center gap-1.5"
+                className="w-full h-11 text-sm gap-1.5"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 返回修改金额与币种
@@ -396,7 +391,7 @@ export default function DonationPage() {
 
             {/* 右列：Stripe 动态主题结算容器 */}
             <div className="w-full min-w-0 lg:flex-1 lg:max-w-[760px]">
-              <div className="w-full rounded-2xl overflow-hidden border border-border/80 dark:border-white/10 bg-background/90 dark:bg-background/80 shadow-xl">
+              <div className="coui-smooth w-full rounded-3xl overflow-hidden bg-card">
                 {stripePromise && clientSecret ? (
                   <DonationCheckout
                     stripe={stripePromise}
@@ -404,7 +399,7 @@ export default function DonationPage() {
                     onComplete={handleCheckoutComplete}
                   />
                 ) : (
-                  <div className="p-8 text-center text-rose-700 dark:text-rose-300 text-sm" role="alert">
+                  <div className="p-8 text-center text-destructive-strong text-sm" role="alert">
                     未加载 Stripe 运行环境，无法渲染结账表单。
                   </div>
                 )}
@@ -418,19 +413,19 @@ export default function DonationPage() {
           {/* 左侧叙事与品牌介绍 */}
           <div className="w-full lg:w-[460px] xl:w-[500px] shrink-0 flex flex-col justify-between text-left space-y-6">
             <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-xs font-semibold text-primary">
-                <Sparkles className="w-3.5 h-3.5 text-primary shrink-0" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent text-xs font-medium text-accent-foreground">
+                <Sparkles className="w-3.5 h-3.5 shrink-0" />
                 <span>支持 DLsite 战队 · 赞助通道</span>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground leading-[1.2]">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-foreground leading-[1.2]">
                 请支持我们的战队，
                 <br />
                 为我们的战队投票
               </h1>
 
               {/* 战队名言卡片 */}
-              <div className="relative p-4 sm:p-5 rounded-2xl border border-border/80 dark:border-white/10 bg-card/85 backdrop-blur-md shadow-lg border-l-4 border-l-primary">
+              <div className="coui-smooth relative p-4 sm:p-5 rounded-3xl border border-white/60 dark:border-white/10 bg-card/85 backdrop-blur-2xl">
                 <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed italic select-none">
                   “我的出租屋里真的有很多蟑螂，但我认识的粥批真的没有几个”
                 </p>
@@ -438,13 +433,13 @@ export default function DonationPage() {
             </div>
 
             {/* 特性背书清单 */}
-            <div className="hidden lg:grid grid-cols-1 gap-3 pt-5 border-t border-border/70 dark:border-white/10 text-xs text-muted-foreground">
+            <div className="hidden lg:grid grid-cols-1 gap-3 pt-5 border-t border-foreground/10 text-xs text-muted-foreground">
               <div className="flex items-center gap-2.5">
-                <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-success-strong shrink-0" />
                 <span>支付信息由 Stripe 安全处理，本站不存储卡号</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <div className="w-1.5 h-1.5 rounded-full bg-cyan-500 shrink-0" />
+                <div className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
                 <span>支持多币种与自选赞助金额</span>
               </div>
               <div className="flex items-center gap-2.5">
@@ -455,9 +450,9 @@ export default function DonationPage() {
           </div>
 
           {/* 右侧金额选择面板 */}
-          <GlowingCard containerClassName="w-full lg:flex-1">
+          <Card className="w-full lg:flex-1">
             <CardHeader className="space-y-2 pb-3 sm:pb-4 text-left px-4 sm:px-6 pt-5 sm:pt-6">
-              <CardTitle as="h2" className="text-lg sm:text-xl font-bold tracking-tight text-foreground">
+              <CardTitle as="h2" className="text-lg sm:text-xl font-semibold text-foreground">
                 选择赞助金额
               </CardTitle>
               <CardDescription className="text-xs sm:text-sm leading-relaxed text-muted-foreground">
@@ -470,9 +465,9 @@ export default function DonationPage() {
                 {isConfigMissing && (
                   <div
                     role="alert"
-                    className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs sm:text-sm text-amber-900 dark:text-amber-200 flex items-start gap-2.5"
+                    className="coui-smooth rounded-2xl bg-warning/10 p-3.5 text-xs sm:text-sm text-warning-strong flex items-start gap-2.5"
                   >
-                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-warning-strong" />
                     <div className="leading-relaxed">
                       在线支付暂不可用，请稍后再试。
                     </div>
@@ -488,7 +483,7 @@ export default function DonationPage() {
                     币种 / Currency
                   </label>
                   <Select value={currency} onValueChange={handleCurrencyChange} disabled={isLoading}>
-                    <SelectTrigger id={currencySelectId} className="w-full h-11 border-border/80 dark:border-white/10">
+                    <SelectTrigger id={currencySelectId}>
                       <SelectValue placeholder="选择币种" />
                     </SelectTrigger>
                     <SelectContent>
@@ -501,7 +496,7 @@ export default function DonationPage() {
                   </Select>
                 </div>
 
-                {/* 快捷金额预设 (微交互分段芯片选择) */}
+                {/* 快捷金额预设：COUI 胶囊 Chip，选中态为主题色浅底 */}
                 <fieldset className="space-y-1.5 sm:space-y-2">
                   <legend className="text-xs sm:text-sm font-semibold text-foreground">
                     快捷金额预设
@@ -513,16 +508,15 @@ export default function DonationPage() {
                         <Button
                           key={preset}
                           type="button"
-                          variant={isSelected ? 'default' : 'outline'}
-                          size="sm"
+                          variant="outline"
                           aria-pressed={isSelected}
                           disabled={isLoading}
                           onClick={() => handleSelectPreset(preset)}
-                          className={`h-11 font-medium transition-all ${
+                          className={
                             isSelected
-                              ? 'ring-2 ring-primary ring-offset-2 ring-offset-background font-bold shadow-md bg-primary text-primary-foreground'
-                              : 'bg-background/70 hover:bg-accent/80 hover:text-accent-foreground border-border/80 dark:border-white/10'
-                          }`}
+                              ? 'bg-accent text-accent-foreground font-semibold hover:bg-accent active:bg-accent'
+                              : undefined
+                          }
                         >
                           {currencyConfig.symbol}{preset}
                         </Button>
@@ -539,9 +533,9 @@ export default function DonationPage() {
                   >
                     赞助金额
                   </label>
-                  <div className="flex rounded-xl border border-input bg-background/80 backdrop-blur-sm shadow-sm focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 focus-within:ring-offset-background overflow-hidden transition-all">
+                  <div className="coui-smooth flex h-12 rounded-2xl bg-foreground/[0.06] focus-within:ring-2 focus-within:ring-ring/40 overflow-hidden transition-shadow duration-200">
                     <span
-                      className="inline-flex items-center px-3 text-muted-foreground text-sm font-semibold select-none bg-muted/40 border-r border-border/60"
+                      className="inline-flex items-center pl-4 pr-1 text-muted-foreground text-base font-medium select-none"
                       aria-hidden="true"
                     >
                       {currencyConfig.symbol}
@@ -560,10 +554,10 @@ export default function DonationPage() {
                       disabled={isLoading}
                       aria-invalid={!isAmountValid && amount.trim() !== ''}
                       aria-describedby={amountHintId}
-                      className="flex-1 min-w-0 bg-transparent px-3 py-2 text-base outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground"
+                      className="flex-1 min-w-0 bg-transparent px-2 py-2 text-base caret-primary outline-none disabled:cursor-not-allowed disabled:opacity-50 text-foreground"
                     />
                     <span
-                      className="inline-flex items-center px-3 text-xs text-muted-foreground font-mono select-none bg-muted/20 border-l border-border/60"
+                      className="inline-flex items-center pl-1 pr-4 text-xs text-muted-foreground font-mono select-none"
                       aria-hidden="true"
                     >
                       {currencyConfig.code}
@@ -572,8 +566,8 @@ export default function DonationPage() {
 
                   {/* 格式校验提示：不符合区间时提供即时行内错误提示 */}
                   {!isAmountValid && amount.trim() !== '' ? (
-                    <p id={amountHintId} role="alert" className="text-xs text-rose-700 dark:text-rose-300 flex items-center gap-1.5 mt-1 font-medium">
-                      <AlertCircle className="w-3.5 h-3.5 shrink-0 text-rose-600 dark:text-rose-400" />
+                    <p id={amountHintId} role="alert" className="text-xs text-destructive-strong flex items-center gap-1.5 mt-1 font-medium">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0 text-destructive-strong" />
                       <span>{validationMessage}</span>
                     </p>
                   ) : (
@@ -588,9 +582,9 @@ export default function DonationPage() {
                   <div
                     role="alert"
                     aria-live="polite"
-                    className="rounded-xl border border-destructive/30 bg-destructive/10 p-3 text-xs sm:text-sm text-rose-700 dark:text-rose-300 flex items-start gap-2.5 animate-in fade-in-50"
+                    className="coui-smooth rounded-2xl bg-destructive/10 p-3.5 text-xs sm:text-sm text-destructive-strong flex items-start gap-2.5 animate-in fade-in-50"
                   >
-                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600 dark:text-rose-400" />
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-destructive-strong" />
                     <div className="flex-1 leading-relaxed">{errorMessage}</div>
                   </div>
                 )}
@@ -599,7 +593,8 @@ export default function DonationPage() {
               <CardFooter className="pt-2 px-4 sm:px-6 pb-6">
                 <Button
                   type="submit"
-                  className="w-full h-12 text-base font-semibold shadow-lg transition-all duration-150"
+                  className="w-full"
+                  size="lg"
                   disabled={isLoading || !isAmountValid || isConfigMissing}
                 >
                   {isLoading && <Loader2 className="w-4 h-4 animate-spin mr-2 shrink-0" />}
@@ -607,7 +602,7 @@ export default function DonationPage() {
                 </Button>
               </CardFooter>
             </form>
-          </GlowingCard>
+          </Card>
         </div>
       )}
     </div>
