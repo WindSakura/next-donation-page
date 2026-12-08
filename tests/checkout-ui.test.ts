@@ -103,8 +103,8 @@ describe('themed Stripe checkout', () => {
     await waitUntilReady()
     // Verify the request to Stripe; real availability still requires its account/domain checks.
     expect(sdk.createExpressCheckoutElement).toHaveBeenCalledWith({
-      buttonHeight: undefined,
-      buttonTheme: undefined,
+      buttonHeight: 48,
+      buttonTheme: { applePay: 'white-outline', googlePay: 'white', paypal: 'white' },
       buttonType: undefined,
       paymentMethods: undefined,
       paymentMethodOrder: ['link'],
@@ -155,6 +155,10 @@ describe('themed Stripe checkout', () => {
     fireEvent.click(screen.getByRole('button', { name: '深色' }))
     await waitFor(() => {
       expect(sdk.changeAppearance).toHaveBeenLastCalledWith(expect.objectContaining({ theme: 'night' }))
+      // Wallet button colours are creation-only, so the express element alone is recreated.
+      expect(sdk.createExpressCheckoutElement).toHaveBeenLastCalledWith(expect.objectContaining({
+        buttonTheme: { applePay: 'black', googlePay: 'black', paypal: 'black' },
+      }))
     })
     fireEvent.click(screen.getByRole('button', { name: '浅色' }))
     await waitFor(() => {

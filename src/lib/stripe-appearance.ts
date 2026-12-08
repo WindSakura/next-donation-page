@@ -4,7 +4,10 @@ import type { Appearance } from '@stripe/stripe-js'
 export function getCheckoutAppearance(theme: 'light' | 'dark'): Appearance {
   const dark = theme === 'dark'
   const primary = dark ? '#1a8cff' : '#0080ff'
-  const fill = dark ? '#2b2b2b' : '#f2f2f2'
+  // 三层明度：卡片底 < 支付方式条目 < 输入框，保证输入框在条目内外都能看清。
+  const itemFill = dark ? '#262626' : '#f5f5f5'
+  const inputFill = dark ? '#333333' : '#ebebeb'
+  const itemRadius = '16px'
   return {
     theme: dark ? 'night' : 'stripe',
     labels: 'above',
@@ -18,15 +21,18 @@ export function getCheckoutAppearance(theme: 'light' | 'dark'): Appearance {
       fontFamily: '"OPPO Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif',
       fontSizeBase: '16px',
       spacingUnit: '4px',
-      borderRadius: '16px',
+      // 快捷支付按钮只跟随这个变量；配合 48px 按钮高度得到 COUI 的胶囊形，
+      // 其余组件在 rules 里改回 16px。
+      borderRadius: '24px',
       focusOutline: `2px solid ${primary}66`,
       focusBoxShadow: 'none',
     },
     rules: {
       // COUI 输入框是无描边的浅色填充，聚焦时只显示主题色描边。
       '.Input': {
-        backgroundColor: fill,
+        backgroundColor: inputFill,
         borderColor: 'transparent',
+        borderRadius: itemRadius,
         boxShadow: 'none',
         padding: '12px 16px',
       },
@@ -34,8 +40,9 @@ export function getCheckoutAppearance(theme: 'light' | 'dark'): Appearance {
         borderColor: `${primary}66`,
       },
       '.Tab': {
-        backgroundColor: fill,
+        backgroundColor: itemFill,
         borderColor: 'transparent',
+        borderRadius: itemRadius,
         boxShadow: 'none',
       },
       '.Tab--selected': {
@@ -43,8 +50,23 @@ export function getCheckoutAppearance(theme: 'light' | 'dark'): Appearance {
         backgroundColor: dark ? '#19324c' : '#dbedff',
       },
       '.AccordionItem': {
-        borderColor: dark ? '#3d3d3d' : '#e0e0e0',
+        backgroundColor: itemFill,
+        borderColor: 'transparent',
+        borderRadius: itemRadius,
         boxShadow: 'none',
+      },
+      '.AccordionItem--selected': {
+        backgroundColor: itemFill,
+        borderColor: `${primary}66`,
+      },
+      '.Block': {
+        backgroundColor: itemFill,
+        borderColor: 'transparent',
+        borderRadius: itemRadius,
+        boxShadow: 'none',
+      },
+      '.PickerItem': {
+        borderRadius: itemRadius,
       },
     },
   }

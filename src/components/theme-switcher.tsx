@@ -24,13 +24,23 @@ export function ThemeSwitcher() {
   )
 
   const currentTheme = mounted ? (theme ?? 'system') : null
+  const activeIndex = THEME_OPTIONS.findIndex((option) => option.value === currentTheme)
 
   return (
     <div
       role="group"
       aria-label="界面主题切换"
-      className="fixed top-4 right-4 sm:right-6 z-50 max-w-[calc(100vw-2rem)] inline-flex items-center p-1 rounded-full border border-white/60 dark:border-white/10 bg-secondary/80 backdrop-blur-2xl"
+      className="fixed top-4 right-4 sm:right-6 z-50 max-w-[calc(100vw-2rem)] inline-grid grid-cols-3 p-1 rounded-full border border-white/60 dark:border-white/10 bg-secondary/80 backdrop-blur-2xl"
     >
+      {/* COUI 分段控件的滑块：三格等宽，按选中项平移并带一点回弹。 */}
+      <span
+        aria-hidden="true"
+        className={cn(
+          'pointer-events-none absolute left-1 top-1 bottom-1 w-[calc((100%-0.5rem)/3)] rounded-full bg-segment-thumb shadow-[0_1px_4px_rgba(0,0,0,0.12)] transition-[transform,opacity] duration-300 ease-coui-spring motion-reduce:transition-none',
+          activeIndex < 0 && 'opacity-0'
+        )}
+        style={{ transform: `translateX(${Math.max(activeIndex, 0) * 100}%)` }}
+      />
       {THEME_OPTIONS.map(({ value, label, Icon }) => {
         const isActive = currentTheme === value
         return (
@@ -41,10 +51,8 @@ export function ThemeSwitcher() {
             aria-pressed={mounted ? isActive : undefined}
             onClick={() => setTheme(value)}
             className={cn(
-              'relative inline-flex items-center justify-center gap-1.5 h-11 min-h-[44px] px-3 sm:px-4 rounded-full text-xs font-medium whitespace-nowrap transition-[transform,background-color,color] duration-200 ease-coui focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 disabled:opacity-60 disabled:cursor-not-allowed select-none active:scale-[0.97] motion-reduce:transform-none motion-reduce:transition-none',
-              isActive
-                ? 'bg-segment-thumb text-foreground shadow-[0_1px_4px_rgba(0,0,0,0.12)]'
-                : 'text-muted-foreground hover:text-foreground'
+              'relative z-10 inline-flex items-center justify-center gap-1.5 h-11 min-h-[44px] px-3 sm:px-4 rounded-full text-xs font-medium whitespace-nowrap transition-[transform,color] duration-200 ease-coui focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 disabled:opacity-60 disabled:cursor-not-allowed select-none active:scale-[0.95] motion-reduce:transform-none motion-reduce:transition-none',
+              isActive ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
             )}
           >
             <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

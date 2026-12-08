@@ -245,7 +245,7 @@ export default function SuccessPage() {
       {/* 遮罩：让背景图退到 COUI 的浅灰 / 纯黑底色之后 */}
       <div className="absolute inset-0 bg-background/80 dark:bg-black/75 backdrop-blur-[6px]" aria-hidden="true" />
 
-      <Card className="relative z-10 w-full max-w-lg overflow-hidden p-6 sm:p-8 text-center">
+      <Card className="coui-rise relative z-10 w-full max-w-lg overflow-hidden p-6 sm:p-8 text-center">
         {category === 'loading' && (
           <div className="py-8 space-y-4">
             <Loader2 className="w-12 h-12 text-primary animate-spin motion-reduce:animate-none mx-auto" />
@@ -257,9 +257,9 @@ export default function SuccessPage() {
         )}
 
         {category === 'paid' && (
-          <div className="space-y-6">
+          <div className="coui-stagger space-y-6">
             <div className="space-y-3">
-              <div className="inline-flex p-3 rounded-full bg-success/10 text-success-strong mx-auto">
+              <div className="coui-pop coui-halo inline-flex p-3 rounded-full bg-success/10 text-success-strong mx-auto">
                 <CheckCircle2 className="w-12 h-12" />
               </div>
               <CardTitle as="h1" className="text-xl sm:text-2xl font-semibold text-success-strong">
@@ -327,9 +327,9 @@ export default function SuccessPage() {
         )}
 
         {category === 'processing' && (
-          <div className="space-y-6">
+          <div className="coui-stagger space-y-6">
             <div className="space-y-3">
-              <div className="inline-flex p-3 rounded-full bg-warning/10 text-warning-strong mx-auto">
+              <div className="coui-pop inline-flex p-3 rounded-full bg-warning/10 text-warning-strong mx-auto">
                 <Clock className="w-12 h-12 animate-pulse motion-reduce:animate-none" />
               </div>
               <CardTitle as="h1" className="text-xl sm:text-2xl font-semibold text-warning-strong">
@@ -385,9 +385,9 @@ export default function SuccessPage() {
         )}
 
         {category === 'incomplete' && (
-          <div className="space-y-6">
+          <div className="coui-stagger space-y-6">
             <div className="space-y-3">
-              <div className="inline-flex p-3 rounded-full bg-warning/10 text-warning-strong mx-auto">
+              <div className="coui-pop inline-flex p-3 rounded-full bg-warning/10 text-warning-strong mx-auto">
                 <AlertCircle className="w-12 h-12" />
               </div>
               <CardTitle as="h1" className="text-xl sm:text-2xl font-semibold text-warning-strong">
@@ -420,9 +420,9 @@ export default function SuccessPage() {
         )}
 
         {category === 'expired' && (
-          <div className="space-y-6">
+          <div className="coui-stagger space-y-6">
             <div className="space-y-3">
-              <div className="inline-flex p-3 rounded-full bg-destructive/10 text-destructive-strong mx-auto">
+              <div className="coui-pop inline-flex p-3 rounded-full bg-destructive/10 text-destructive-strong mx-auto">
                 <AlertCircle className="w-12 h-12" />
               </div>
               <CardTitle as="h1" className="text-xl sm:text-2xl font-semibold text-destructive-strong">
@@ -455,9 +455,9 @@ export default function SuccessPage() {
         )}
 
         {category === 'no_payment_required' && (
-          <div className="space-y-6">
+          <div className="coui-stagger space-y-6">
             <div className="space-y-3">
-              <div className="inline-flex p-3 rounded-full bg-primary/10 text-primary-strong mx-auto">
+              <div className="coui-pop inline-flex p-3 rounded-full bg-primary/10 text-primary-strong mx-auto">
                 <Info className="w-12 h-12" />
               </div>
               <CardTitle as="h1" className="text-xl sm:text-2xl font-semibold text-primary-strong">
@@ -477,9 +477,9 @@ export default function SuccessPage() {
         )}
 
         {category === 'error' && (
-          <div className="space-y-6">
+          <div className="coui-stagger space-y-6">
             <div className="space-y-3">
-              <div className="inline-flex p-3 rounded-full bg-destructive/10 text-destructive-strong mx-auto">
+              <div className="coui-pop inline-flex p-3 rounded-full bg-destructive/10 text-destructive-strong mx-auto">
                 <AlertCircle className="w-12 h-12" />
               </div>
               <CardTitle as="h1" className="text-xl sm:text-2xl font-semibold text-destructive-strong">

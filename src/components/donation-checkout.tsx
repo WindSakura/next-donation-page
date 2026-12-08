@@ -25,9 +25,11 @@ interface DonationCheckoutProps {
 }
 
 function CheckoutFields({
+  theme,
   onComplete,
   onRetry,
 }: {
+  theme: 'light' | 'dark'
   onComplete: () => void
   onRetry: () => void
 }) {
@@ -49,12 +51,16 @@ function CheckoutFields({
     () => ({
       paymentMethodOrder: ['link'],
       layout: { overflow: 'never' },
-      buttonHeight: undefined,
-      buttonTheme: undefined,
+      // 48px 高度配合 appearance 的 24px 圆角，让钱包按钮与主按钮同为胶囊形。
+      buttonHeight: 48,
+      // 按钮配色跟随界面主题，避免深色界面里出现整条纯白按钮。
+      buttonTheme: theme === 'dark'
+        ? { applePay: 'black', googlePay: 'black', paypal: 'black' }
+        : { applePay: 'white-outline', googlePay: 'white', paypal: 'white' },
       buttonType: undefined,
       paymentMethods: undefined,
     }),
-    [],
+    [theme],
   )
 
   useEffect(() => {
@@ -130,14 +136,16 @@ function CheckoutFields({
   return (
     <div className="space-y-5">
       {!ready && (
-        <div role="status" className="coui-smooth flex items-center gap-2.5 p-3.5 rounded-2xl bg-foreground/[0.05] text-xs sm:text-sm text-muted-foreground animate-pulse">
+        <div role="status" className="coui-smooth coui-shimmer flex items-center gap-2.5 p-3.5 rounded-2xl bg-foreground/[0.05] text-xs sm:text-sm text-muted-foreground">
           <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none text-primary shrink-0" aria-hidden="true" />
           <span>正在准备安全支付表单…</span>
         </div>
       )}
       {/* Mount Elements while actions load: they are part of SDK initialization. */}
       <div className={hasWallets ? 'space-y-3' : ''}>
+        {/* 按钮主题只能在创建时指定：按主题重建这一个元素，它不含用户输入。 */}
         <ExpressCheckoutElement
+          key={theme}
           options={expressCheckoutOptions}
           onConfirm={(event) => { void confirmPayment(event) }}
           onReady={({ availablePaymentMethods }) => {
@@ -176,13 +184,13 @@ function CheckoutFields({
           onLoadError={() => setLoadError(true)}
         />
         {error && (
-          <div role="alert" className="coui-smooth p-3.5 rounded-2xl bg-destructive/10 text-xs sm:text-sm text-destructive-strong flex items-start gap-2.5">
+          <div role="alert" className="coui-smooth coui-rise p-3.5 rounded-2xl bg-destructive/10 text-xs sm:text-sm text-destructive-strong flex items-start gap-2.5">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-destructive-strong" />
             <span className="leading-relaxed">{error}</span>
           </div>
         )}
         {sessionExpired && (
-          <div role="alert" className="coui-smooth p-3.5 rounded-2xl bg-destructive/10 text-xs sm:text-sm text-destructive-strong flex items-start gap-2.5">
+          <div role="alert" className="coui-smooth coui-rise p-3.5 rounded-2xl bg-destructive/10 text-xs sm:text-sm text-destructive-strong flex items-start gap-2.5">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-destructive-strong" />
             <span className="leading-relaxed">这笔支付会话已过期，请返回修改金额后重新发起赞助。</span>
           </div>
@@ -204,7 +212,8 @@ function CheckoutFields({
               ? `确认赞助 ${state.checkout.total.total.amount}`
               : '正在加载支付方式…'}
         </Button>
-        <p className="text-center text-xs leading-relaxed text-muted-foreground select-none">
+        {/* 桌面端左栏已有同一句提示，这里只在单列布局显示。 */}
+        <p className="lg:hidden text-center text-xs leading-relaxed text-muted-foreground select-none">
           支付信息由 Stripe 安全处理，本站不存储卡号
         </p>
       </form>
@@ -215,20 +224,18 @@ function CheckoutFields({
 export function DonationCheckout({ stripe, clientSecret, onComplete }: DonationCheckoutProps) {
   const { resolvedTheme } = useTheme()
   const [retry, setRetry] = useState(0)
-  const appearance = useMemo(
-    () => getCheckoutAppearance(resolvedTheme === 'dark' ? 'dark' : 'light'),
-    [resolvedTheme],
-  )
+  const theme = resolvedTheme === 'dark' ? 'dark' : 'light'
+  const appearance = useMemo(() => getCheckoutAppearance(theme), [theme])
   const options = useMemo(() => ({
     clientSecret,
     elementsOptions: { appearance },
   }), [clientSecret, appearance])
 
   return (
-    <div className="p-4 sm:p-6 lg:p-7">
-      {/* Theme updates call changeAppearance; only explicit load retries remount. */}
+    <div>
+      {/* Theme updates call changeAppearance; only explicit load retries remount the fields. */}
       <CheckoutElementsProvider key={`${clientSecret}:${retry}`} stripe={stripe} options={options}>
-        <CheckoutFields onComplete={onComplete} onRetry={() => setRetry((value) => value + 1)} />
+        <CheckoutFields theme={theme} onComplete={onComplete} onRetry={() => setRetry((value) => value + 1)} />
       </CheckoutElementsProvider>
     </div>
   )

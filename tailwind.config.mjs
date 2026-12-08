@@ -72,6 +72,8 @@ const config = {
       transitionTimingFunction: {
         // 按压回弹用的缓出曲线，近似 COUI 的弹簧回位。
         coui: "cubic-bezier(0.3, 0, 0.1, 1)",
+        // 带轻微过冲，用于滑块这类需要“弹一下”的位移。
+        "coui-spring": "cubic-bezier(0.34, 1.3, 0.64, 1)",
       },
       keyframes: {
         "accordion-down": {

@@ -310,8 +310,8 @@ export default function DonationPage() {
 
       {clientSecret ? (
         /* 结账态：桌面横版宽双栏 / 手机单列紧凑条 */
-        <Card className="relative z-10 w-full max-w-lg lg:max-w-6xl xl:max-w-[1180px]">
-          <div className="flex flex-col lg:flex-row lg:items-start lg:gap-8 p-3.5 sm:p-6 lg:p-8">
+        <Card className="coui-rise relative z-10 w-full max-w-lg lg:max-w-6xl xl:max-w-[1180px]">
+          <div className="flex flex-col lg:flex-row lg:items-stretch lg:gap-8 p-4 sm:p-6 lg:p-8">
             {/* 移动端可访问标题 */}
             <h1 className="sr-only lg:hidden">完成赞助支付</h1>
 
@@ -336,14 +336,15 @@ export default function DonationPage() {
               </Button>
             </div>
 
-            {/* 桌面左列（宽 320-340px，Sticky 顶部居左） */}
-            <div className="hidden lg:block w-[320px] xl:w-[340px] shrink-0 space-y-4 lg:sticky lg:top-8">
+            {/* 桌面左列：摘要靠上、安全提示与返回按钮贴底，和右栏等高 */}
+            <div className="hidden lg:flex w-[320px] xl:w-[340px] shrink-0 flex-col justify-between gap-6">
+              <div className="space-y-4">
               <div className="space-y-1.5 text-left">
                 <CardTitle as="h1" className="text-xl sm:text-2xl font-semibold text-foreground">
                   完成赞助支付
                 </CardTitle>
                 <CardDescription className="text-xs sm:text-sm leading-relaxed text-muted-foreground">
-                  请在右侧面板完成结账。确认后将自动跳转至支付结果核验页。
+                  在右侧完成结账，确认后自动跳转到结果页。
                 </CardDescription>
               </div>
 
@@ -357,7 +358,7 @@ export default function DonationPage() {
                 <div className="flex items-baseline justify-between">
                   <span className="text-xs font-medium text-muted-foreground">赞助金额</span>
                   <div className="text-right">
-                    <span className="text-2xl font-semibold text-foreground">
+                    <span className="text-2xl font-semibold text-foreground tabular-nums">
                       {currencyConfig.symbol}{displayAmount}
                     </span>
                     <span className="ml-1.5 text-xs text-muted-foreground font-mono">
@@ -365,11 +366,13 @@ export default function DonationPage() {
                     </span>
                   </div>
                 </div>
-                <p className="text-[11px] text-muted-foreground/80 leading-relaxed italic pt-2 border-t border-border/40 select-none">
+                <p className="text-xs text-muted-foreground leading-relaxed italic pt-3 border-t border-foreground/10 select-none text-balance">
                   “我的出租屋里真的有很多蟑螂，但我认识的粥批真的没有几个”
                 </p>
               </div>
+              </div>
 
+              <div className="space-y-3">
               {/* 安全提示 */}
               <div className="flex items-center gap-2.5 coui-smooth px-3.5 py-3 rounded-2xl bg-foreground/[0.05] text-xs text-muted-foreground">
                 <ShieldCheck className="w-4 h-4 text-success-strong shrink-0" />
@@ -387,11 +390,12 @@ export default function DonationPage() {
                 <ArrowLeft className="w-3.5 h-3.5" />
                 返回修改金额与币种
               </Button>
+              </div>
             </div>
 
-            {/* 右列：Stripe 动态主题结算容器 */}
-            <div className="w-full min-w-0 lg:flex-1 lg:max-w-[760px]">
-              <div className="coui-smooth w-full rounded-3xl overflow-hidden bg-card">
+            {/* 右列：Stripe 表单直接放在卡片上，用一条分隔线和左栏区分 */}
+            <div className="w-full min-w-0 lg:flex-1 lg:border-l lg:border-foreground/10 lg:pl-8">
+              <div className="w-full">
                 {stripePromise && clientSecret ? (
                   <DonationCheckout
                     stripe={stripePromise}
@@ -411,7 +415,7 @@ export default function DonationPage() {
         /* 初始金额态：桌面横版双栏 / 手机单列 */
         <div className="relative z-10 w-full max-w-lg lg:max-w-5xl xl:max-w-6xl flex flex-col lg:flex-row lg:items-stretch lg:gap-8 gap-6">
           {/* 左侧叙事与品牌介绍 */}
-          <div className="w-full lg:w-[460px] xl:w-[500px] shrink-0 flex flex-col justify-between text-left space-y-6">
+          <div className="coui-rise w-full lg:w-[460px] xl:w-[500px] shrink-0 flex flex-col justify-between text-left space-y-6">
             <div className="space-y-4">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent text-xs font-medium text-accent-foreground">
                 <Sparkles className="w-3.5 h-3.5 shrink-0" />
@@ -450,7 +454,7 @@ export default function DonationPage() {
           </div>
 
           {/* 右侧金额选择面板 */}
-          <Card className="w-full lg:flex-1">
+          <Card className="coui-rise [--i:1] w-full lg:flex-1">
             <CardHeader className="space-y-2 pb-3 sm:pb-4 text-left px-4 sm:px-6 pt-5 sm:pt-6">
               <CardTitle as="h2" className="text-lg sm:text-xl font-semibold text-foreground">
                 选择赞助金额
@@ -514,7 +518,7 @@ export default function DonationPage() {
                           onClick={() => handleSelectPreset(preset)}
                           className={
                             isSelected
-                              ? 'bg-accent text-accent-foreground font-semibold hover:bg-accent active:bg-accent'
+                              ? 'coui-select-pop bg-accent text-accent-foreground font-semibold hover:bg-accent active:bg-accent'
                               : undefined
                           }
                         >
@@ -566,7 +570,7 @@ export default function DonationPage() {
 
                   {/* 格式校验提示：不符合区间时提供即时行内错误提示 */}
                   {!isAmountValid && amount.trim() !== '' ? (
-                    <p id={amountHintId} role="alert" className="text-xs text-destructive-strong flex items-center gap-1.5 mt-1 font-medium">
+                    <p id={amountHintId} role="alert" className="coui-rise text-xs text-destructive-strong flex items-center gap-1.5 mt-1 font-medium">
                       <AlertCircle className="w-3.5 h-3.5 shrink-0 text-destructive-strong" />
                       <span>{validationMessage}</span>
                     </p>
@@ -582,7 +586,7 @@ export default function DonationPage() {
                   <div
                     role="alert"
                     aria-live="polite"
-                    className="coui-smooth rounded-2xl bg-destructive/10 p-3.5 text-xs sm:text-sm text-destructive-strong flex items-start gap-2.5 animate-in fade-in-50"
+                    className="coui-smooth rounded-2xl bg-destructive/10 p-3.5 text-xs sm:text-sm text-destructive-strong flex items-start gap-2.5 coui-rise"
                   >
                     <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-destructive-strong" />
                     <div className="flex-1 leading-relaxed">{errorMessage}</div>
@@ -593,7 +597,7 @@ export default function DonationPage() {
               <CardFooter className="pt-2 px-4 sm:px-6 pb-6">
                 <Button
                   type="submit"
-                  className="w-full"
+                  className="w-full tabular-nums"
                   size="lg"
                   disabled={isLoading || !isAmountValid || isConfigMissing}
                 >
